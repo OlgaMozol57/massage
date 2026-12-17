@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Массажный салон — услуги</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f8e7c9;
+      color: #2c2c2c;
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #6b4f3a 0%, #a67c52 100%);
+      color: #fff;
+      padding: 50px 20px;
+      text-align: center;
+    }
+    header h1 { font-size: 34px; margin-bottom: 10px; }
+    header p { font-size: 17px; opacity: .9; }
+
+    /* ---- КОНТАКТЫ В ШАПКЕ ---- */
+    .header-contacts {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 22px;
+    }
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      transition: transform .2s, box-shadow .2s, background .2s;
+      box-shadow: 0 4px 12px rgba(0,0,0,.18);
+    }
+    .contact-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0,0,0,.25);
+    }
+    .contact-btn.phone {
+      background: #f7e3e3;
+      color: #6b4f3a;
+    }
+    .contact-btn.whatsapp {
+      background: #25D366;
+      color: #fff;
+    }
+    .contact-btn.vk {
+      background: #0077FF;
+      color: #fff;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    h2 {
+      font-size: 26px;
+      color: #6b4f3a;
+      margin: 40px 0 20px;
+      text-align: center;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 4px 14px rgba(0,0,0,.06);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 22px rgba(0,0,0,.10);
+    }
+
+    /* ---- КАРТИНКА В КАРТОЧКЕ ---- */
+    .card-img {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      background: linear-gradient(135deg, #f0e6d8 0%, #e8d9c4 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    /* Заглушка (показывается, если картинка не загрузилась) */
+    .card-img .placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: #a67c52;
+      text-align: center;
+      padding: 10px;
+    }
+    .card-img .placeholder .emoji {
+      font-size: 44px;
+      line-height: 1;
+    }
+    .card-img .placeholder .label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #6b4f3a;
+      opacity: .85;
+    }
+    /* Если картинка загрузилась — прячем заглушку */
+    .card-img img.loaded + .placeholder {
+      display: none;
+    }
+
+    .card h3 {
+      font-size: 18px;
+      color: #6b4f3a;
+      margin-bottom: 10px;
+    }
+    .card p {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 12px;
+    }
+    .price {
+      font-weight: 700;
+      color: #a67c52;
+      font-size: 16px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #f0e6d8;
+      color: #6b4f3a;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+
+    /* ---- СЕКЦИЯ «МАССАЖ ДЛЯ ВЗРОСЛЫХ»: 3 В РЯД + 4-Я ПО ЦЕНТРУ ---- */
+    .adult-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+    .adult-grid .card {
+      flex: 0 1 calc(33.333% - 14px);
+      min-width: 260px;
+      max-width: 340px;
+    }
+
+    footer {
+      background: #6b4f3a;
+      color: #fff;
+      text-align: center;
+      padding: 30px 20px;
+      margin-top: 40px;
+      font-size: 14px;
+    }
+    footer .footer-contacts {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 14px;
+    }
+    footer .footer-contacts a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 1px solid rgba(255,255,255,.4);
+      padding-bottom: 2px;
+      transition: border-color .2s;
+    }
+    footer .footer-contacts a:hover {
+      border-color: #fff;
+    }
+
+    /* ---- QR-КОД В ПОДВАЛЕ ---- */
+    .footer-qr {
+      margin-top: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .footer-qr img {
+      width: 140px;
+      height: 140px;
+      background: #fff;
+      padding: 8px;
+      border-radius: 12px;
+      box-shadow: 0 4px 14px rgba(0,0,0,.2);
+    }
+    .footer-qr span {
+      font-size: 13px;
+      color: rgba(255,255,255,.85);
+    }
+
+    /* ---- ПЛАВАЮЩАЯ КНОПКА WHATSAPP ---- */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      width: 60px;
+      height: 60px;
+      background: #25D366;
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      box-shadow: 0 6px 20px rgba(37,211,102,.45);
+      text-decoration: none;
+      z-index: 999;
+      transition: transform .2s;
+    }
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Массажный салон «Гармония»</h1>
+    <p>Забота о теле и душе — для женщин, мужчин и детей</p>
+
+    <!-- ЗАМЕНИТЕ: телефон, номер WhatsApp и ссылку ВК на свои -->
+    <div class="header-contacts">
+      <a href="tel:+79991234567" class="contact-btn phone">
+        📞 +7 (999) 123-45-67
+      </a>
+      <a href="https://wa.me/79991234567" target="_blank" rel="noopener" class="contact-btn whatsapp">
+        💬 WhatsApp
+      </a>
+      <a href="https://vk.com/ваша_страница" target="_blank" rel="noopener" class="contact-btn vk">
+        🔵 ВКонтакте
+      </a>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <h2>Массаж для взрослых</h2>
+    <div class="adult-grid">
+      <div class="card">
+        <div class="card-img">
+          <img src="images/classic-massage.jpg" alt="Классический массаж" loading="lazy" onload="this.classList.add('loaded')">
+          <div class="placeholder"><span class="emoji">💆‍♀️</span><span class="label">Классический массаж</span></div>
+        </div>
+        <span class="badge">Классика</span>
+        <h3>Классический массаж</h3>
+        <p>Общий укрепляющий массаж всего тела.</p>
+        <div class="price">от 2 500 ₽ / 60 мин</div>
+      </div>
+      <div class="card">
+        <div class="card-img">
+                    <img src="images/massage-man-back.jpg" alt="Массаж спины" loading="lazy" onload="this.classList.add('loaded')">
+          <div class="placeholder"><span class="emoji">💆‍♂️</span><span class="label">Массаж спины</span></div>
+        </div>
+        <span class="badge">Спина</span>
+        <h3>Массаж спины</h3>
+        <p>Снятие напряжения, работа с осанкой.</p>
+        <div class="price">от 1 800 ₽ / 40 мин</div>
+      </div>
+      <div class="card">
+        <div class="card-img">
+          <img src="images/relax-massage.jpg" alt="Расслабляющий массаж" loading="lazy" onload="this.classList.add('loaded')">
+          <div class="placeholder"><span class="emoji">🧖‍♀️</span><span class="label">Расслабляющий массаж</span></div>
+        </div>
+        <span class="badge">Релакс</span>
+        <h3>Расслабляющий массаж</h3>
+        <p>Мягкая техника с аромамаслами.</p>
+        <div class="price">от 2 800 ₽ / 60 мин</div>
+      </div>
+      <div class="card">
+        <div class="card-img">
+          <img src="images/health-massage.jpg" alt="Лечебный массаж" loading="lazy" onload="this.classList.add('loaded')">
+          <div class="placeholder"><span class="emoji">🩺</span><span class="label">Лечебный массаж</span></div>
+        </div>
+        <span class="badge">Лечебный</span>
+        <h3>Лечебный массаж</h3>
+        <p>При болях в спине и шее, по назначению врача.</p>
+        <div class="price">от 3 000 ₽ / 60 мин</div>
+      </div>
+    </div>
+
+    <h2>Мужской массаж</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="card-img">
+          <img src="images/sport-massage.jpg" alt="Спортивный массаж" loading="lazy" onload="this.classList.add('loaded')">
+          <div class="placeholder"><span class="emoji">🏋️‍♂️</span><span class="label">Спортивный массаж</span></div>
+        </div>
+        <span class="badge">Мужчинам</span>
+        <h3>Спортивный массаж</h3>
+        <p>Восстановление после тренировок, работа с мышцами.</p>
+        <div class="price">от 3 200 ₽ / 60 мин</div>
+      </div>
+      <div class="card">
+        <div class="card-img">
+          <img src="images/deep-back-massage.jpg" alt="Глубокий массаж спины" loading="lazy" onload="this.classList.add('loaded')">
+          <div class="placeholder"><span class="emoji">💪</span><span class="label">Глубокий массаж спины</span></div>
+        </div>
+        <span class="badge">Мужчинам</span>
+        <h3>Глубокий массаж спины</h3>
+        <p>Интенсивная проработка мышц спины и плеч.</p>
+        <div class="price">от 2 800 ₽ / 50 мин</div>
+      </div>
+      <div class="card">
+        <div class="card-img">
+          <img src="images/anti-stress-massage.jpg" alt="Антистресс-массаж" loading="lazy" onload="this.classList.add('loaded')">
+          <div class="placeholder"><span class="emoji">😌</span><span class="label">Антистресс-массаж</span></div>
+        </div>
+        <span class="badge">Мужчинам</span>
+        <h3>Антистресс-массаж</h3>
+        <p>Снятие усталости и напряжения после работы.</p>
+        <div class="price">от 2 900 ₽ / 60 мин</div>
+      </div>
+    </div>
+
+    <h2>Женский массаж</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="card-img">
+          <img src="images/anti-cellulite-massage.jpg" alt="Антицеллюлитный массаж" loading="lazy" onload="this.classList.add('loaded')">
+          <div class="placeholder"><span class="emoji">🌸</span><span class="label">Антицеллюлитный массаж</span></div>
+        </div>
+        <span class="badge">Женщинам</span>
+        <h3>Антицеллюлитный массаж</h3>
+        <p>Курсовая программа для коррекции фигуры.</p>
+        <div class="price">от 3 000 ₽ / 60 мин</div>
+      </div>
+      <div class="card">
+        <div class="card-img">
+          <img src="images/lymph-drainage-massage.jpg" alt="Лимфодренажный массаж" loading="lazy" onload="this.classList.add('loaded')">
+          <div class="placeholder"><span class="emoji">💧</span><span class="label">Лимфодренажный массаж</span></div>
+        </div>
+        <span class="badge">Женщинам</span>
+        <h3>Лимфодренажный массаж</h3>
+        <p>Снятие отёков, лёгкость в теле.</p>
+        <div class="price">от 2 900 ₽ / 60 мин</div>
+      </div>
+      <div class="card">
+        <div class="card-img">
+          <img src="images/oil-massage.jpg" alt="Расслабляющий массаж с маслами" loading="lazy" onload="this.classList.add('loaded')">
+          <div class="placeholder"><span class="emoji">🌿</span><span class="label">Расслабляющий массаж с маслами</span></div>
+        </div>
+        <span class="badge">Женщинам</span>
+        <h3>Расслабляющий массаж с маслами</h3>
+        <p>Мягкий релакс, ароматерапия, забота о коже.</p>
+        <div class="price">от 3 000 ₽ / 60 мин</div>
+      </div>
+    </div>
+
+    <h2>Детский массаж</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="card-img">
+          <img src="images/baby-massage.jpg" alt="Массаж для малышей" loading="lazy" onload="this.classList.add('loaded')">
+          <div class="placeholder"><span class="emoji">👶</span><span class="label">Массаж для малышей</span></div>
+        </div>
+        <span class="badge">0–1 год</span>
+        <h3>Массаж для малышей</h3>
+        <p>Лёгкий массаж для грудничков (с родителями).</p>
+        <div class="price">от 1 500 ₽ / 30 мин</div>
+      </div>
+      <div class="card">
+        <div class="card-img">
+          <img src="images/kids-massage.jpg" alt="Детский массаж" loading="lazy" onload="this.classList.add('loaded')">
+          <div class="placeholder"><span class="emoji">🧒</span><span class="label">Детский массаж</span></div>
+        </div>
+        <span class="badge">3–7 лет</span>
+        <h3>Детский массаж</h3>
+        <p>Укрепление спины, осанка, расслабление.</p>
+        <div class="price">от 1 800 ₽ / 30 мин</div>
+      </div>
+      <div class="card">
+        <div class="card-img">
+          <img src="images/school-massage.jpg" alt="Массаж для школьников" loading="lazy" onload="this.classList.add('loaded')">
+          <div class="placeholder"><span class="emoji">🎒</span><span class="label">Массаж для школьников</span></div>
+        </div>
+        <span class="badge">7–14 лет</span>
+        <h3>Массаж для школьников</h3>
+        <p>Снятие напряжения после учёбы, осанка.</p>
+        <div class="price">от 2 000 ₽ / 40 мин</div>
+      </div>
+    </div>
+
+    <h2>Мытьё головы</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="card-img">
+          <img src="images/hair-wash.jpg" alt="Мытьё головы" loading="lazy" onload="this.classList.add('loaded')">
+          <div class="placeholder"><span class="emoji">🚿</span><span class="label">Мытьё головы</span></div>
+        </div>
+        <span class="badge">Уход</span>
+        <h3>Мытьё головы</h3>
+        <p>Профессиональный шампунь, сушка, укладка.</p>
+        <div class="price">от 800 ₽</div>
+      </div>
+      <div class="card">
+        <div class="card-img">
+          <img src="images/hair-wash-massage.jpg" alt="Мытьё головы + массаж" loading="lazy" onload="this.classList.add('loaded')">
+          <div class="placeholder"><span class="emoji">💆</span><span class="label">Мытьё головы + массаж</span></div>
+        </div>
+        <span class="badge">Релакс</span>
+        <h3>Мытьё головы + массаж</h3>
+        <p>Мытьё с массажем головы и шеи.</p>
+        <div class="price">от 1 400 ₽</div>
+      </div>
+    </div>
+
+    <h2>SPA-салон</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="card-img">
+          <img src="images/spa-relax.jpg" alt="SPA-программа «Релакс»" loading="lazy" onload="this.classList.add('loaded')">
+          <div class="placeholder"><span class="emoji">🧘‍♀️</span><span class="label">SPA «Релакс»</span></div>
+        </div>
+        <span class="badge">SPA</span>
+        <h3>SPA-программа «Релакс»</h3>
+        <p>Массаж + обёртывание + чайная церемония.</p>
+        <div class="price">от 4 500 ₽ / 120 мин</div>
+      </div>
+      <div class="card">
+        <div class="card-img">
+          <img src="images/spa-detox.jpg" alt="SPA-программа «Детокс»" loading="lazy" onload="this.classList.add('loaded')">
+          <div class="placeholder"><span class="emoji">🍵</span><span class="label">SPA «Детокс»</span></div>
+        </div>
+        <span class="badge">SPA</span>
+        <h3>SPA-программа «Детокс»</h3>
+        <p>Лимфодренаж, обёртывание, травяной чай.</p>
+        <div class="price">от 5 000 ₽ / 120 мин</div>
+      </div>
+      <div class="card">
+        <div class="card-img">
+          <img src="images/spa-sauna.jpg" alt="Парная + массаж" loading="lazy" onload="this.classList.add('loaded')">
+          <div class="placeholder"><span class="emoji">🔥</span><span class="label">Парная + массаж</span></div>
+        </div>
+        <span class="badge">SPA</span>
+        <h3>Парная + массаж</h3>
+        <p>Баня/сауна, массаж, отдых в SPA-зоне.</p>
+        <div class="price">от 4 000 ₽ / 90 мин</div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    Массажный салон «Гармония» · ул. Примерная, 1
+    <!-- ЗАМЕНИТЕ контакты на свои -->
+    <div class="footer-contacts">
+      <a href="tel:+79991234567">📞 +7 (999) 123-45-67</a>
+      <a href="https://wa.me/79991234567" target="_blank" rel="noopener">💬 WhatsApp</a>
+      <a href="https://vk.com/ваша_страница" target="_blank" rel="noopener">🔵 ВКонтакте</a>
+    </div>
+
+    <!-- QR-код на текущую страницу -->
+    <div class="footer-qr">
+      <img id="footer-qr-img" alt="QR-код для открытия сайта на телефоне">
+      <span>Наведите камеру телефона — сайт откроется</span>
+    </div>
+  </footer>
+
+  <!-- Плавающая кнопка WhatsApp -->
+  <a href="https://wa.me/79991234567" target="_blank" rel="noopener" class="whatsapp-float" aria-label="Написать в WhatsApp">
+    💬
+  </a>
+
+  <script>
+    // QR-код автоматически генерируется по текущему адресу страницы
+    (function () {
+      var url = window.location.href;
+      var img = document.getElementById('footer-qr-img');
+      if (img && url) {
+        img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=' + encodeURIComponent(url);
+      }
+    })();
+  </script>
+
+</body>
+</html>
